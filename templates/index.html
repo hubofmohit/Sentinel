@@ -1,0 +1,28 @@
+<!-- templates/index.html -->
+
+{% extends "base.html" %}
+
+{% block content %}
+  <h2 class="text-danger mb-4">Send an Emergency Alert</h2>
+
+  <form action="/alert" method="POST" class="p-4 border rounded bg-white shadow">
+    <div class="mb-3">
+      <label for="emergency_type" class="form-label">Type of Emergency</label>
+      <select class="form-select" name="emergency_type" required>
+        <option value="" disabled selected>Select emergency type</option>
+        <option value="Medical">Medical</option>
+        <option value="Fire">Fire</option>
+        <option value="Crime">Crime</option>
+        <option value="Natural Disaster">Natural Disaster</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="location" class="form-label">Location</label>
+      <input type="text" class="form-control" name="location" placeholder="Enter location" required>
+    </div>
+
+    <button type="submit" class="btn btn-danger">🚨 Trigger Alert</button>
+  </form>
+{% endblock %}
